@@ -1,0 +1,47 @@
+# Test configuration. Replaces the main application.yml for tests only.
+# Tests use an in-memory H2 database in PostgreSQL mode and do not run Flyway.
+spring:
+  application:
+    name: agentforge-backend
+  datasource:
+    url: jdbc:h2:mem:agentforge_test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  flyway:
+    enabled: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        type:
+          json_format_mapper: org.hibernate.type.format.jackson.JacksonJsonFormatMapper
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
+  jwt:
+    secret: agentforge-test-jwt-secret-key-0123456789-0123456789
+    access-token-ttl-seconds: 900
+  auth:
+    refresh-token-ttl-days: 7
+  # Test-only AES-256 key (32 ASCII bytes, Base64 encoded). Never use this value outside tests.
+  encryption:
+    key: MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=
+  rate-limit:
+    auth-requests-per-minute: 100000
+  messaging:
+    redis-enabled: false
+  ai-engine:
+    base-url: http://localhost:8000
+    # Test-only internal token. Never use this value outside tests.
+    internal-token: test-internal-token
+    connect-timeout-seconds: 1
+    read-timeout-seconds: 5
+  ollama:
+    base-url: http://localhost:11434
+    model: qwen2.5:3b

@@ -1,0 +1,4 @@
+-- AgentForge database baseline (Phase 1).
+-- Domain tables (users, workspaces, agents, workflows, executions, approvals,
+-- model configurations, tools and analytics events) are added in later phases
+-- through new versioned migration files. See docs/database-schema.md.

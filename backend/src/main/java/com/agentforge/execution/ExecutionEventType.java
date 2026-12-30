@@ -1,0 +1,23 @@
+package com.agentforge.execution;
+
+/**
+ * Required persistent execution event types.
+ */
+public enum ExecutionEventType {
+    EXECUTION_QUEUED,
+    EXECUTION_STARTED,
+    NODE_STARTED,
+    NODE_COMPLETED,
+    NODE_FAILED,
+    AGENT_DELEGATED,
+    EXECUTION_PAUSED,
+    EXECUTION_COMPLETED,
+    EXECUTION_FAILED,
+    EXECUTION_CANCELLED,
+    EXECUTION_RESUMED,
+    APPROVAL_REQUIRED,
+    APPROVAL_APPROVED,
+    APPROVAL_REJECTED,
+    NODE_RETRIED,
+    STEP_REPLAYED
+}
